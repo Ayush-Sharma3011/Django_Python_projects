@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Q16 - Workout Details{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white py-3"><h5 class="mb-0">{{ workout.activity }} on {{ workout.workout_date }}</h5></div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Duration:</strong> <span>{{ workout.duration_minutes }} Minutes</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Calories Burned:</strong> <span>{{ workout.calories_burned }} kcal</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Notes:</strong> <span>{{ workout.notes|default:"None" }}</span></li>
+                    </ul>
+                    <a href="{% url 'q16_fitness_log:list' %}" class="btn btn-outline-secondary">Back to Log</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

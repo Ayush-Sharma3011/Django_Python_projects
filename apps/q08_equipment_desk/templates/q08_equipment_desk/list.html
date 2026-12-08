@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Q8 - Media Lab Equipment{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q8</span>
+            <h3 class="fw-bold mb-0">Equipment Borrowing Desk</h3>
+            <p class="text-muted small mb-0">Browse media lab cameras, microphones, projectors, and sensors.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'q08_equipment_desk:staff' %}" class="btn btn-warning btn-sm"><i class="bi bi-shield-lock"></i> Lab Staff Desk</a>
+            <a href="{% url 'q08_equipment_desk:my_history' %}" class="btn btn-outline-secondary btn-sm">My Borrow Requests</a>
+            <a href="{% url 'q08_equipment_desk:borrow' %}" class="btn btn-primary btn-sm">Borrow Item</a>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for e in items %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <span class="badge bg-secondary">{{ e.category }}</span>
+                    {% if e.is_available %}<span class="badge bg-success">Available</span>{% else %}<span class="badge bg-danger">In Use</span>{% endif %}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ e.name }}</h5>
+                    <p class="small text-muted mb-2">SN: <code>{{ e.serial_number }}</code></p>
+                    <p class="small text-secondary">{{ e.description|truncatewords:15 }}</p>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between">
+                    <a href="{% url 'q08_equipment_desk:detail' pk=e.pk %}" class="btn btn-outline-primary btn-sm">Details</a>
+                    <a href="{% url 'q08_equipment_desk:borrow_item' pk=e.pk %}" class="btn btn-primary btn-sm">Borrow</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No equipment records available.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

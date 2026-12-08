@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Practical 1 - About{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="card p-4 border-0 shadow-sm bg-white">
+        <h3 class="fw-bold mb-3">About Student Information System</h3>
+        <p>This application was developed as part of <strong>INT253 Practical 1</strong> to demonstrate Django's MVT pattern, template inheritance using common headers and footers, and passing URL parameters.</p>
+        <a href="{% url 'p01_student_info:home' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left"></i> Back to Home</a>
+    </div>
+</div>
+{% endblock %}

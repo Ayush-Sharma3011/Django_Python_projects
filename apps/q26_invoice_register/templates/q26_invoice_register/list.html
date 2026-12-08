@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Q26 - Small Business Invoices{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q26</span>
+            <h3 class="fw-bold mb-0">Small Business Invoice Register</h3>
+        </div>
+        <a href="{% url 'q26_invoice_register:payment_new' %}" class="btn btn-primary btn-sm"><i class="bi bi-cash-stack"></i> Record Payment (Finance)</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Invoice #</th><th>Customer Company</th><th>Total Amount</th><th>Balance Due</th><th>Due Date</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    {% for inv in invoices %}
+                    <tr>
+                        <td class="font-monospace fw-bold">{{ inv.invoice_number }}</td>
+                        <td>{{ inv.customer.company_name }}</td>
+                        <td>Rs. {{ inv.total_amount }}</td>
+                        <td class="text-danger fw-bold">Rs. {{ inv.balance_due }}</td>
+                        <td>{{ inv.due_date }}</td>
+                        <td>{% if inv.is_paid %}<span class="badge bg-success">Paid</span>{% else %}<span class="badge bg-danger">Pending</span>{% endif %}</td>
+                        <td>
+                            <a href="{% url 'q26_invoice_register:detail' pk=inv.pk %}" class="btn btn-outline-primary btn-sm">Details</a>
+                            <a href="{% url 'q26_invoice_register:payment_invoice' pk=inv.pk %}" class="btn btn-sm btn-outline-success">Pay</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="text-center py-4 text-muted">No invoices recorded.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

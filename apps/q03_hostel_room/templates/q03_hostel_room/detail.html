@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Q3 - {{ room.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0">{{ room.name }}</h5>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted">{{ room.description }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Bed Capacity:</strong> <span>{{ room.capacity }} Student(s)</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Semester Fee:</strong> <span class="fw-bold text-success">Rs. {{ room.fee_per_semester }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Amenities:</strong> <span>{{ room.amenities }}</span></li>
+                    </ul>
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'q03_hostel_room:list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+                        <a href="{% url 'q03_hostel_room:submit_room_request' room_pk=room.pk %}" class="btn btn-primary"><i class="bi bi-door-open"></i> Request This Room</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Q21 - My Bookings{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">My Classroom Bookings</h3>
+        <a href="{% url 'q21_classroom_booking:list' %}" class="btn btn-primary btn-sm">Find Classrooms</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Classroom</th><th>Date</th><th>Timing</th><th>Purpose</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td class="fw-bold">{{ b.classroom.room_number }}</td>
+                        <td>{{ b.booking_date }}</td>
+                        <td>{{ b.start_time }} - {{ b.end_time }}</td>
+                        <td>{{ b.purpose }}</td>
+                        <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No room bookings submitted.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

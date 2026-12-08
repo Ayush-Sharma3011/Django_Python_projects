@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Q13 - Conference Speakers{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q13</span>
+            <h3 class="fw-bold mb-0">Academic Conference Speakers & Proposals</h3>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'q13_conference_speaker:organiser' %}" class="btn btn-warning btn-sm">Organiser Panel</a>
+            <a href="{% url 'q13_conference_speaker:my_proposals' %}" class="btn btn-outline-secondary btn-sm">My Proposals</a>
+            <a href="{% url 'q13_conference_speaker:propose' %}" class="btn btn-primary btn-sm">Submit Session Proposal</a>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for s in speakers %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white"><span class="badge bg-secondary">{{ s.topic_expertise }}</span></div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ s.name }}</h5>
+                    <p class="small text-muted mb-2">{{ s.organization }}</p>
+                    <p class="small text-secondary">{{ s.bio|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-light border-0">
+                    <a href="{% url 'q13_conference_speaker:detail' pk=s.pk %}" class="btn btn-outline-primary btn-sm">Speaker Profile</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No speakers listed.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

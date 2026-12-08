@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Practical 1 - Student {{ student.roll_no }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-person-badge-fill me-2"></i>Student Profile - {{ student.name }}</h5>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Roll Number:</strong> <span class="font-monospace">{{ student.roll_no }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Full Name:</strong> <span>{{ student.name }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Email Address:</strong> <span>{{ student.email }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Course Program:</strong> <span>{{ student.course }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Current Semester:</strong> <span>Semester {{ student.semester }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>GPA Score:</strong> <span class="fw-bold">{{ student.gpa }} / 10.0</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Enrollment Status:</strong> 
+                            {% if student.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Inactive</span>{% endif %}
+                        </li>
+                    </ul>
+                    <a href="{% url 'p01_student_info:student_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Student Directory</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

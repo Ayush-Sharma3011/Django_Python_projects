@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Q1: Campus Lost and Found Portal{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q1</span>
+            <h3 class="fw-bold mb-0">Campus Lost-and-Found Portal</h3>
+            <p class="text-muted small mb-0">Browse found items or submit a report for an item you have lost.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'q01_lost_found:my_reports' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-clock-history"></i> My Reports</a>
+            <a href="{% url 'q01_lost_found:report_lost' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle"></i> Report Lost Item</a>
+        </div>
+    </div>
+
+    <!-- Category Filter with Session/Cookie Memory -->
+    <div class="card p-3 border-0 shadow-sm mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="small fw-semibold text-muted"><i class="bi bi-filter"></i> Category Filter:</span>
+                <a href="{% url 'q01_lost_found:set_preference' %}?cat=All" class="btn btn-sm {% if not selected_cat or selected_cat == 'All' %}btn-primary{% else %}btn-outline-secondary{% endif %}">All</a>
+                {% for c in categories %}
+                    <a href="{% url 'q01_lost_found:set_preference' %}?cat={{ c }}" class="btn btn-sm {% if selected_cat == c %}btn-primary{% else %}btn-outline-secondary{% endif %}">{{ c }}</a>
+                {% endfor %}
+            </div>
+            <span class="small text-muted font-monospace"><i class="bi bi-cookie"></i> Preference stored in Session & Cookie</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for item in items %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <span class="badge bg-secondary-subtle text-secondary border">{{ item.category }}</span>
+                    {% if item.is_claimed %}
+                        <span class="badge bg-success">Claimed</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Unclaimed</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ item.title }}</h5>
+                    <p class="card-text text-muted small">{{ item.description|truncatewords:20 }}</p>
+                    <ul class="list-unstyled small text-muted mb-0">
+                        <li><i class="bi bi-geo-alt text-danger"></i> <strong>Found at:</strong> {{ item.location_found }}</li>
+                        <li><i class="bi bi-calendar3 text-primary"></i> <strong>Date:</strong> {{ item.date_found }}</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between align-items-center">
+                    <a href="{% url 'q01_lost_found:detail' pk=item.pk %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-eye"></i> View Details</a>
+                    <a href="{% url 'q01_lost_found:detail' pk=99999 %}" class="btn btn-link btn-sm text-danger text-decoration-none" title="Test 404 handler">Test 404</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5 text-muted">
+            <i class="bi bi-inbox display-4 d-block mb-2"></i>
+            No found items currently listed in this category.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

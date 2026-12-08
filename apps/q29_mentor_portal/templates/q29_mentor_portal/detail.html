@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Q29 - Prof. {{ mentor.user.username }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3"><h5 class="mb-0">Prof. {{ mentor.user.username }}</h5></div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Department:</strong> <span>{{ mentor.department }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Expertise:</strong> <span>{{ mentor.expertise }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Office Hours:</strong> <span>{{ mentor.office_hours }}</span></li>
+                    </ul>
+                    <a href="{% url 'q29_mentor_portal:book_mentor' pk=mentor.pk %}" class="btn btn-primary w-100">Request Mentorship Slot</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

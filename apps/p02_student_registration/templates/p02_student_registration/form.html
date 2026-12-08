@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Practical 2 - Student Registration{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-success text-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-file-earmark-person-fill me-2"></i>Practical 2: Student Registration Form</h5>
+                    <a href="{% url 'p02_student_registration:list' %}" class="btn btn-sm btn-light">View All ({{ form.instance.pk|default:'' }})</a>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-secondary py-2 small mb-4">
+                        <i class="bi bi-info-circle me-1"></i> Tests GET (display form), POST (submit), CSRF token, data validation (e.g. age between 16-60), and POST-Redirect-GET pattern.
+                    </div>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small">{{ field.label }}</label>
+                                {{ field }}
+                                {% for error in field.errors %}
+                                    <div class="text-danger small mt-1"><i class="bi bi-exclamation-triangle"></i> {{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-success w-100 py-2">
+                            <i class="bi bi-send-check-fill me-1"></i> Submit Registration (POST)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

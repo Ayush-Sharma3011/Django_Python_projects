@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Q5 - My Blood Donation History{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">My Volunteer Registrations</h3>
+        <a href="{% url 'q05_blood_donation:list' %}" class="btn btn-danger btn-sm">Find Drives</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Drive</th><th>Blood Group</th><th>Date</th><th>Phone</th><th>First Time?</th></tr>
+                </thead>
+                <tbody>
+                    {% for r in regs %}
+                    <tr>
+                        <td class="fw-bold">{{ r.drive.title }}</td>
+                        <td><span class="badge bg-danger">{{ r.blood_group }}</span></td>
+                        <td>{{ r.drive.drive_date }}</td>
+                        <td>{{ r.phone }}</td>
+                        <td>{% if r.is_first_time %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No volunteer registrations found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Q24 - {{ event.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3"><h5 class="mb-0">{{ event.title }}</h5></div>
+                <div class="card-body p-4">
+                    <p>{{ event.description }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Event Date:</strong> <span>{{ event.event_date }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Location:</strong> <span>{{ event.location }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Volunteers Required:</strong> <span>{{ event.required_volunteers }}</span></li>
+                    </ul>
+                    <a href="{% url 'q24_community_event:signup_event' pk=event.pk %}" class="btn btn-primary w-100">Sign Up to Volunteer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

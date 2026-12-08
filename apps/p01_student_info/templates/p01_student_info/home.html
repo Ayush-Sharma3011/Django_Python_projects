@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Practical 1 - Student Info Home{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="card p-4 border-0 shadow-sm bg-white mb-4">
+        <h2 class="fw-bold text-primary"><i class="bi bi-mortarboard me-2"></i>Practical 1: Student Information Website</h2>
+        <p class="lead text-muted">{{ welcome_msg }}</p>
+        <div class="alert alert-info">
+            <strong>Demonstrating:</strong> Views, URLs, DTL variables, loops, if-else, template inheritance, and 404 handling.
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'p01_student_info:student_list' %}" class="btn btn-primary"><i class="bi bi-people"></i> View All Students</a>
+            <a href="{% url 'p01_student_info:about' %}" class="btn btn-outline-secondary"><i class="bi bi-info-circle"></i> About Page</a>
+            <a href="{% url 'p01_student_info:student_detail' roll_no=99999 %}" class="btn btn-outline-danger"><i class="bi bi-bug"></i> Test Invalid Roll No (404)</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

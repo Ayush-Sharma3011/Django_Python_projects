@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Q5 - Organiser Roster{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0"><i class="bi bi-shield-check text-warning me-2"></i>Organiser Volunteer Roster</h3>
+        <a href="{% url 'q05_blood_donation:list' %}" class="btn btn-outline-secondary btn-sm">Public View</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Volunteer</th><th>Drive Campaign</th><th>Blood Group</th><th>Contact</th><th>Registered At</th></tr>
+                </thead>
+                <tbody>
+                    {% for r in regs %}
+                    <tr>
+                        <td class="fw-bold">{{ r.user.username }}</td>
+                        <td>{{ r.drive.title }}</td>
+                        <td><span class="badge bg-danger">{{ r.blood_group }}</span></td>
+                        <td>{{ r.phone }}</td>
+                        <td class="small text-muted">{{ r.registered_at }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No volunteers registered across campaigns.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

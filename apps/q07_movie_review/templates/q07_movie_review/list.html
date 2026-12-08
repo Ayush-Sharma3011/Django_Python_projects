@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Q7 - Film Society Reviews{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q7</span>
+            <h3 class="fw-bold mb-0">Movie Review Website</h3>
+            <p class="text-muted small mb-0">Explore film catalogue, ratings, and critique submissions.</p>
+        </div>
+        <a href="{% url 'q07_movie_review:my_reviews' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-person-lines-fill"></i> My Reviews</a>
+    </div>
+    <div class="row g-4">
+        {% for f in films %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <span class="badge bg-dark">{{ f.genre }}</span>
+                    <span class="badge bg-secondary-subtle text-secondary">{{ f.release_year }}</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ f.title }}</h5>
+                    <p class="small text-muted mb-2">Director: {{ f.director }}</p>
+                    <p class="small text-secondary">{{ f.synopsis|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between">
+                    <a href="{% url 'q07_movie_review:detail' pk=f.pk %}" class="btn btn-outline-primary btn-sm">Reviews ({{ f.reviews.count }})</a>
+                    <a href="{% url 'q07_movie_review:add_review' pk=f.pk %}" class="btn btn-primary btn-sm">Rate Film</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No films listed.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

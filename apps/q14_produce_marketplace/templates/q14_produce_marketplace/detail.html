@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Q14 - {{ item.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-success text-white py-3"><h5 class="mb-0">{{ item.name }}</h5></div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Category:</strong> <span>{{ item.category.name }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Producer/Farmer:</strong> <span>{{ item.farmer_name }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Price per Unit:</strong> <span class="fw-bold text-success">Rs. {{ item.price_per_unit }} per {{ item.unit }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Available Quantity:</strong> <span>{{ item.stock_quantity }} {{ item.unit }}</span></li>
+                    </ul>
+                    <a href="{% url 'q14_produce_marketplace:enquire_item' pk=item.pk %}" class="btn btn-success w-100">Send Enquiry / Order</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

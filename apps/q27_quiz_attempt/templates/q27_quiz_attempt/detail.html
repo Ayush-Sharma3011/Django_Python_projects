@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Q27 - {{ quiz.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3"><h5 class="mb-0">{{ quiz.title }}</h5></div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Subject:</strong> <span>{{ quiz.subject }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Total Questions:</strong> <span>{{ quiz.total_questions }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Passing Mark:</strong> <span>{{ quiz.passing_score }}</span></li>
+                    </ul>
+                    <a href="{% url 'q27_quiz_attempt:take_quiz' pk=quiz.pk %}" class="btn btn-primary w-100">Start Attempt</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

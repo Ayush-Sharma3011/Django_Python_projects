@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Q18 - My Passes{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">My Parking Passes</h3>
+        <a href="{% url 'q18_parking_pass:list' %}" class="btn btn-primary btn-sm">Find Zones</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Zone</th><th>Vehicle Number</th><th>Type</th><th>Duration</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for p in passes %}
+                    <tr>
+                        <td class="fw-bold">{{ p.zone.zone_code }}</td>
+                        <td>{{ p.vehicle_number }}</td>
+                        <td>{{ p.vehicle_type }}</td>
+                        <td>{{ p.duration_months }} Months</td>
+                        <td><span class="badge bg-secondary">{{ p.status }}</span></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No parking passes requested.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

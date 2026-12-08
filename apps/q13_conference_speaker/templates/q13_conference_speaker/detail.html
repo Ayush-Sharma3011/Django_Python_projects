@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Q13 - {{ speaker.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3"><h5 class="mb-0">{{ speaker.name }}</h5></div>
+                <div class="card-body p-4">
+                    <p>{{ speaker.bio }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Affiliation:</strong> <span>{{ speaker.organization }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Expertise:</strong> <span>{{ speaker.topic_expertise }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Email:</strong> <span>{{ speaker.email }}</span></li>
+                    </ul>
+                    <a href="{% url 'q13_conference_speaker:list' %}" class="btn btn-outline-secondary">Back to Directory</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

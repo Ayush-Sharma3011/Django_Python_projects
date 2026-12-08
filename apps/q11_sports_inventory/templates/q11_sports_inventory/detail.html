@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Q11 - {{ item.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3"><h5 class="mb-0">{{ item.name }}</h5></div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Sport:</strong> <span>{{ item.sport }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Stock Available:</strong> <span>{{ item.quantity_available }} / {{ item.quantity_total }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Overall Condition:</strong> <span>{{ item.condition }}</span></li>
+                    </ul>
+                    <a href="{% url 'q11_sports_inventory:maintenance_item' pk=item.pk %}" class="btn btn-warning w-100">Log Maintenance Check</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <h4 class="fw-bold mb-3">Maintenance History</h4>
+            {% for c in checks %}
+            <div class="card mb-2 border-0 shadow-sm">
+                <div class="card-body py-2">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ c.check_date }}</strong>
+                        <span class="badge bg-secondary">{{ c.status }}</span>
+                    </div>
+                    <p class="small text-muted mb-0">Inspector: {{ c.performed_by }} | {{ c.notes }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="alert alert-light border">No maintenance records logged yet.</div>
+            {% endfor %}
+            <a href="{% url 'q11_sports_inventory:list' %}" class="btn btn-outline-secondary btn-sm mt-3">Back to Inventory</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

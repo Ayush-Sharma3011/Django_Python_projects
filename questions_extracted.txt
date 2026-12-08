@@ -1,0 +1,138 @@
+INT253 – Django Practical Practice Problems
+Instructions: For each scenario, complete both parts (a) and (b). Use Django project/app commands, configure the database, run migrations where needed, and test valid and invalid cases. Use your course environment and the Django version prescribed by your instructor.
+Q1. Campus Lost-and-Found Portal
+A college wants students to browse found items and report items they have lost.
+(a) Create a Django project and app, configure the database, and implement views and URL patterns for the found-item list and item details. Use URL parameters, handle an invalid item ID, and create templates using DTL variables, loops, conditions, and template inheritance. Run and test the pages.
+(b) Create FoundItem and LostReport models with a suitable relationship. Apply migrations and demonstrate ORM CRUD operations. Build a lost-item report form using POST, CSRF protection, validation, and redirect after saving. Register the models in Django Admin. Add login/logout, protect report submission, and use a session or cookie to remember a simple user preference. Test valid and invalid submissions.
+Q2. Cafeteria Menu and Feedback
+A campus cafeteria wants to publish daily menu items and collect feedback from logged-in students.
+(a) Set up the project and app, then create views and URL patterns for menu listing and menu-item details. Use URL parameters and handle missing items. Build inherited DTL templates with variables, loops, and conditions, then run and test the views.
+(b) Create MenuItem and Feedback models linked appropriately to Django's User model. Apply migrations and demonstrate Shell/ORM CRUD. Create a validated POST feedback form with CSRF and POST-redirect handling. Register models in Admin, implement login/logout and a protected feedback page, and test ownership and invalid input.
+Q3. Hostel Room Request System
+A hostel office wants students to view room types and submit accommodation requests.
+(a) Build a Django project/app with views and URL routes for room-type listings and details. Use a URL parameter to display a selected room type and handle unknown IDs. Create DTL templates using inheritance, loops, conditions, and variables; run and test the pages.
+(b) Create RoomType and RoomRequest models with a foreign-key relationship to the student user. Run migrations and show ORM CRUD operations. Implement a POST request form with CSRF and validation, redirect after successful submission, and register models in Admin. Add authentication, protect the request page, and configure a basic student/warden group permission workflow.
+Q4. Workshop Registration Portal
+A training centre wants to display workshops and let participants register for a session.
+(a) Create project and app structure, configure the database, and implement workshop-list and workshop-detail views with URL patterns. Handle invalid workshop IDs and create DTL templates with inheritance, loops, and conditions. Debug and test the routes.
+(b) Create Workshop and Registration models with suitable relationships. Apply migrations and demonstrate CRUD through the ORM. Build a validated POST registration form with CSRF and redirect handling. Register the models in Admin, add login/logout and a protected registration-history page, and use a session to retain a selected workshop or confirmation state.
+Q5. Blood Donation Drive
+A community organisation wants to list donation drives and accept volunteer registrations.
+(a) Create a Django site with views and URL patterns for donation-drive listing and details. Use URL parameters and handle missing records. Use DTL variables, loops, conditions, and template inheritance; test the main pages.
+(b) Create DonationDrive and VolunteerRegistration models. Apply migrations and demonstrate ORM CRUD. Build a POST form with CSRF protection and field validation, then redirect after successful submission. Register models in Admin, implement login/logout and a protected volunteer page, and add a basic organiser group with appropriate permissions.
+Q6. Travel Package Catalogue
+A travel agency wants visitors to browse holiday packages and logged-in staff to add packages.
+(a) Set up a Django project/app and implement package-list and package-detail routes using URL parameters. Handle a package ID that does not exist. Create reusable DTL templates with loops, conditions, and inheritance, then run and test them.
+(b) Create Destination and TravelPackage models with a foreign-key relationship. Apply migrations and demonstrate create, read, update, and delete using Shell/ORM. Build a package-entry form using POST, CSRF, validation, and redirect handling. Register models in Admin and protect package creation with authentication and staff permissions.
+Q7. Movie Review Website
+A film society wants to display films and let members submit ratings and reviews.
+(a) Implement a Django project/app with film-list and film-detail views and URL patterns. Use URL parameters and handle invalid film IDs. Create DTL templates using variables, loops, conditions, and inheritance; run and test the pages.
+(b) Create Film and Review models, with reviews linked to films and users. Apply migrations and demonstrate ORM CRUD. Build a validated POST review form with CSRF and redirect after saving. Register models in Admin, add login/logout, protect review submission, and ensure users can edit or view only their own reviews where appropriate.
+Q8. Equipment Borrowing Desk
+A media lab wants students to browse equipment and request to borrow available items.
+(a) Create views and URL patterns for equipment listings and details. Use a URL parameter to open a selected item and handle invalid IDs. Build DTL templates with inheritance, variables, loops, and conditions. Run and test the views.
+(b) Create Equipment and BorrowRequest models with a suitable relationship. Apply migrations and demonstrate ORM CRUD. Build a POST borrowing request form with CSRF and validation, and redirect after saving. Register models in Admin, implement login/logout and a protected borrowing-history page, and use groups/permissions for lab staff and students.
+Q9. Online Course Enquiry
+A learning centre wants to show courses and let visitors send course enquiries.
+(a) Build project/app structure and implement course-list and course-detail views. Configure URL patterns with parameters and handle missing courses. Create DTL templates using inheritance, variables, loops, and conditions, then test the pages.
+(b) Create Course and CourseEnquiry models. Apply migrations and demonstrate ORM CRUD. Create an enquiry form that uses POST, CSRF protection, validation, and POST-redirect handling. Register the models in Admin, add a protected staff enquiry-list view, configure a staff group/permission, and use a cookie or session for a simple preference.
+Q10. Local Service Directory
+A neighbourhood website wants to list service providers and accept appointment requests.
+(a) Create a Django project/app with service-list and service-detail views. Use URL parameters and handle an invalid service ID. Create DTL templates with loops, conditions, variables, and template inheritance; run and debug the routes.
+(b) Create ServiceProvider and ServiceAppointment models with appropriate relationships. Apply migrations and show CRUD using Shell/ORM. Build an appointment form using POST, CSRF, and validation, then redirect after saving. Register models in Admin, implement authentication and protected appointment history, and ensure a user can access only their own appointments.
+Q11. Sports Equipment Inventory
+A school sports department wants to list sports equipment and record maintenance checks.
+(a) Create views and URL patterns for equipment inventory and individual equipment details. Use URL parameters and handle missing records. Build templates using DTL loops, conditions, variables, and inheritance, then test the pages.
+(b) Create Equipment and MaintenanceCheck models with a foreign-key relationship. Apply migrations and demonstrate ORM CRUD. Build a maintenance-entry form with POST, CSRF, validation, and redirect handling. Register models in Admin and add staff-only maintenance pages using authentication and group permissions.
+Q12. Charity Donation Tracker
+A charity wants to publish fundraising campaigns and let registered donors record pledges.
+(a) Set up a Django project/app and create campaign-list and campaign-detail views and URL patterns. Handle invalid campaign IDs. Create DTL templates with inheritance, loops, conditions, and variables; test the views.
+(b) Create Campaign and Pledge models linked appropriately to Django users. Apply migrations and demonstrate CRUD. Build a POST pledge form with CSRF and validation, redirect after submission, and register models in Admin. Implement login/logout and a protected donor pledge history; use permissions to restrict campaign editing to coordinators.
+Q13. Conference Speaker Directory
+An academic conference wants to display speakers and accept session proposals from registered users.
+(a) Implement speaker-list and speaker-detail views with URL parameters and missing-record handling. Create a Django project/app, configure the database, and build inherited DTL templates using variables, loops, and conditions. Run and test the pages.
+(b) Create Speaker and SessionProposal models with suitable relationships. Apply migrations and demonstrate ORM CRUD. Build a validated POST proposal form with CSRF and redirect handling. Register models in Admin, add login/logout, protect proposal submission, and configure organiser permissions.
+Q14. Farm Produce Marketplace
+A farmers' group wants to list produce and let buyers submit enquiries about products.
+(a) Create project/app structure and implement produce-list and produce-detail views. Use URL parameters and handle missing products. Create DTL templates using inheritance, loops, conditions, and variables; test the routes.
+(b) Create ProduceCategory and Produce models, plus a BuyerEnquiry model with appropriate relationships. Apply migrations and demonstrate ORM CRUD. Build a POST enquiry form with CSRF and validation, redirect after saving, and register models in Admin. Protect produce management with authentication and permissions, and use a session to remember a selected category.
+Q15. Digital Noticeboard
+A school wants a digital noticeboard where students can browse notices and authorised staff can publish them.
+(a) Build a Django project/app with notice-list and notice-detail views. Configure URL patterns, handle invalid notice IDs, and use DTL variables, loops, conditions, and template inheritance. Run and test the pages.
+(b) Create Notice and NoticeCategory models with a suitable relationship. Apply migrations and demonstrate ORM CRUD. Build a POST notice form with CSRF, validation, and redirect handling. Register models in Admin, implement login/logout, and restrict notice publishing to a staff group with suitable permissions.
+Q16. Personal Fitness Log
+A fitness club wants members to record workouts and review their own exercise history.
+(a) Create a Django project/app and implement workout-history and workout-detail routes. Use URL parameters and handle missing records. Build inherited DTL templates using variables, loops, and conditions, then test the pages.
+(b) Create WorkoutEntry linked to Django's User model, with fields such as activity, duration, date, and notes. Apply migrations and demonstrate ORM CRUD. Create a validated POST entry form with CSRF and redirect handling. Register the model in Admin, implement login/logout and protected views, and ensure users can access only their own workout entries.
+Q17. Art Gallery Catalogue
+An art club wants to publish artwork details and let members submit artwork for review.
+(a) Create views and URL patterns for artwork listings and individual artwork details. Handle an invalid artwork ID and create DTL templates using inheritance, variables, loops, and conditions. Run and test the site.
+(b) Create ArtistProfile and Artwork models with an appropriate relationship. Apply migrations and demonstrate CRUD using Shell/ORM. Build an artwork-submission form using POST, CSRF, validation, and redirect handling. Register models in Admin, protect submission with login, and use an editor group/permissions to approve entries.
+Q18. Vehicle Parking Pass
+An office wants employees to view parking zones and request parking passes.
+(a) Implement zone-list and zone-detail views with URL patterns and URL parameters. Handle missing zones and create DTL templates with variables, loops, conditions, and inheritance. Test the routes.
+(b) Create ParkingZone and ParkingPassRequest models linked to the user. Apply migrations and demonstrate ORM CRUD. Build a POST pass-request form with CSRF, validation, and redirect handling. Register models in Admin, add login/logout and a protected pass-history page, and restrict approval actions to administrators or security staff.
+Q19. Museum Visit Booking
+A museum wants to publish exhibitions and let visitors request a visit slot.
+(a) Create a Django project/app and implement exhibition-list and exhibition-detail views. Use URL parameters and handle missing exhibitions. Create DTL templates with inheritance, variables, loops, and conditions; debug and test the pages.
+(b) Create Exhibition and VisitBooking models. Apply migrations and demonstrate ORM CRUD. Build a validated POST booking form with CSRF and redirect after saving. Register models in Admin, implement login/logout and a protected booking-history view, and use a session to store a temporary booking confirmation.
+Q20. Research Paper Repository
+A research group wants to list papers and allow logged-in researchers to submit new references.
+(a) Set up the Django project/app and implement paper-list and paper-detail views with URL patterns. Handle invalid paper IDs. Use DTL variables, loops, conditions, and template inheritance; run and test the pages.
+(b) Create ResearcherProfile and Paper models with a foreign-key relationship. Apply migrations and demonstrate CRUD through the ORM. Build a POST paper-submission form with CSRF, validation, and redirect handling. Register models in Admin, add authentication, and restrict submission or editing through group permissions.
+Q21. Classroom Resource Booking
+A college wants students to view classrooms and request rooms for study groups.
+(a) Create views and URL patterns for classroom listings and details. Use URL parameters and handle invalid classroom IDs. Build templates with DTL variables, loops, conditions, and inheritance. Run and test the pages.
+(b) Create Classroom and RoomBooking models linked to the user. Apply migrations and demonstrate ORM CRUD. Build a POST booking form with CSRF, validation, and redirect handling. Register models in Admin, implement login/logout and protected booking history, and use permissions to restrict room management to staff.
+Q22. Recycling Collection Requests
+A city community group wants residents to browse collection schedules and request special pickups.
+(a) Create a Django project/app with schedule-list and schedule-detail views. Use URL parameters and handle invalid schedule IDs. Build inherited DTL templates using variables, loops, and conditions; test the pages.
+(b) Create CollectionSchedule and PickupRequest models linked to residents. Apply migrations and demonstrate ORM CRUD. Build a validated POST pickup form with CSRF and redirect handling. Register models in Admin, add login/logout and a protected request-history page, and ensure residents see only their own requests.
+Q23. Language Learning Journal
+A language centre wants learners to record vocabulary words and review their personal learning journal.
+(a) Build a Django project/app with vocabulary-list and vocabulary-detail routes. Handle missing entries and create DTL templates using variables, loops, conditions, and inheritance. Run and debug the pages.
+(b) Create VocabularyEntry linked to Django's User model, with word, meaning, example, and date-added fields. Apply migrations and demonstrate CRUD. Build a POST entry form with CSRF and validation, redirect after saving, register the model in Admin, and ensure authenticated users can access only their own entries. Use a session or cookie for a simple learning preference.
+Q24. Community Event Volunteer Roster
+A community centre wants to display events and let volunteers sign up for tasks.
+(a) Create event-list and event-detail views with URL parameters and missing-record handling. Set up the Django project/app and create DTL templates with inheritance, loops, variables, and conditions. Test the pages.
+(b) Create CommunityEvent and VolunteerSignup models with suitable relationships. Apply migrations and demonstrate ORM CRUD. Build a POST signup form with CSRF and validation, then redirect after success. Register models in Admin, implement login/logout, protect volunteer history, and create coordinator/volunteer permissions.
+Q25. Pet Adoption Listings
+An animal shelter wants visitors to browse animals available for adoption and submit adoption enquiries.
+(a) Implement animal-list and animal-detail views and URL patterns. Use URL parameters and handle missing animals. Build DTL templates with variables, loops, conditions, and inheritance; run and test the pages.
+(b) Create Animal and AdoptionEnquiry models. Apply migrations and demonstrate CRUD. Build a validated POST enquiry form with CSRF and redirect handling. Register models in Admin, implement authentication and a protected enquiry-history page, and restrict animal record updates to shelter staff.
+Q26. Small Business Invoice Register
+A small business wants staff to list invoices and record payments against each invoice.
+(a) Create a Django project/app with invoice-list and invoice-detail views. Use URL parameters and handle invalid invoice IDs. Create DTL templates using variables, loops, conditions, and inheritance. Run and test the pages.
+(b) Create Customer, Invoice, and Payment models with suitable foreign-key relationships. Apply migrations and demonstrate ORM CRUD. Build a payment-entry form with POST, CSRF, validation, and redirect handling. Register models in Admin, protect invoice and payment views with authentication, and use groups/permissions to limit payment editing to finance staff.
+Q27. Online Quiz Attempt Register
+A training institute wants learners to browse quizzes and record their attempts and scores.
+(a) Create quiz-list and quiz-detail views with URL patterns and URL parameters. Handle missing quizzes and build DTL templates with variables, loops, conditions, and inheritance. Test the pages.
+(b) Create Quiz and QuizAttempt models linked to Django's User model. Apply migrations and demonstrate CRUD. Build a POST attempt form with validation, CSRF, and redirect handling. Register models in Admin, implement login/logout and a protected attempt-history view, and ensure learners see only their own attempts while instructors can review all attempts.
+Q28. Laundry Service Order Portal
+A laundry service wants customers to browse service types and submit pickup orders.
+(a) Create views and URL patterns for service-type listings and details. Use URL parameters and handle missing records. Build DTL templates using inheritance, variables, loops, and conditions; run and test the routes.
+(b) Create LaundryService and LaundryOrder models linked to the user. Apply migrations and demonstrate ORM CRUD. Build a validated POST order form with CSRF and redirect handling. Register models in Admin, implement login/logout and a protected order-history page, and use groups/permissions to restrict order-status updates to staff.
+Q29. Mentor Appointment Portal
+A college wants students to view mentor profiles and request appointments.
+(a) Create mentor-list and mentor-detail views with URL patterns and missing-record handling. Use DTL variables, loops, conditions, and template inheritance. Run and test the pages.
+(b) Create MentorProfile and MentorAppointment models with suitable relationships. Apply migrations and demonstrate ORM CRUD. Build an appointment form using POST, CSRF, validation, and redirect handling. Register models in Admin, implement login/logout, protect appointment history, and ensure students can access only their own appointments while mentors/staff can manage relevant records.
+Q30. Digital Recipe Collection
+A cooking club wants members to publish recipes and browse recipes by category.
+(a) Create a Django project/app with recipe-list and recipe-detail views. Use URL parameters and handle invalid recipe IDs. Create DTL templates using inheritance, variables, loops, and conditions; run and test the pages.
+(b) Create RecipeCategory and Recipe models linked appropriately to users. Apply migrations and demonstrate ORM CRUD. Build a validated POST recipe form with CSRF and redirect handling. Register models in Admin, add login/logout and a protected recipe-submission page, and use a session to remember a chosen category or display preference.
+Q31. Integrated Student Activity Portal
+A college wants a single portal for student clubs, activities, and student registrations.
+(a) Create a Django project/app with activity-list and activity-detail views and URL patterns. Use URL parameters and handle invalid IDs. Build DTL templates with variables, loops, conditions, and inheritance. Configure the database, run the server, and test the routes.
+(b) Create Club, Activity, and ActivityRegistration models with suitable relationships to Django's User model. Apply migrations and demonstrate ORM CRUD. Build a POST registration form with CSRF, validation, and redirect handling. Register models in Admin, implement user creation and login/logout, protect registration history, configure groups/permissions for club coordinators, and use a cookie or session for a simple user preference.
+Practical Exam Preparation Checklist
+Create a Django project and app; understand django-admin and manage.py commands.
+Configure the database and use migrations correctly.
+Write views and URL patterns, including URL parameters and missing-record handling.
+Use DTL variables, loops, conditions, and template inheritance.
+Handle GET and POST requests; include CSRF protection, validation, and POST-redirect handling.
+Define models and relationships; demonstrate create, read, update, and delete with the ORM/Shell.
+Register and customise models in Django Admin.
+Implement user creation, login/logout, protected views, and ownership checks.
+Understand basic groups and permissions.
+Demonstrate a simple cookie and session use case.
+Run the development server, read errors, debug issues, and test valid and invalid inputs.

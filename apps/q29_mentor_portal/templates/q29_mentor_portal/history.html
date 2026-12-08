@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Q29 - My Appointments{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">My Mentor Appointments</h3>
+        <a href="{% url 'q29_mentor_portal:list' %}" class="btn btn-primary btn-sm">Mentors</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Mentor</th><th>Date</th><th>Slot</th><th>Agenda</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for a in appointments %}
+                    <tr>
+                        <td class="fw-bold">Prof. {{ a.mentor.user.username }}</td>
+                        <td>{{ a.appointment_date }}</td>
+                        <td>{{ a.time_slot }}</td>
+                        <td>{{ a.agenda|truncatewords:10 }}</td>
+                        <td><span class="badge bg-secondary">{{ a.status }}</span></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No appointments booked.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

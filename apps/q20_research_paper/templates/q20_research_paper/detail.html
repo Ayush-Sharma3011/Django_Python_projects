@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Q20 - {{ paper.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white py-3"><h5 class="mb-0">{{ paper.title }}</h5></div>
+                <div class="card-body p-4">
+                    <h6 class="text-muted fw-bold small">ABSTRACT</h6>
+                    <p>{{ paper.abstract }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Lead Researcher:</strong> <span>{{ paper.researcher.user.username }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Journal / Conference:</strong> <span>{{ paper.journal_name }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Year:</strong> <span>{{ paper.publication_year }}</span></li>
+                        {% if paper.doi_or_url %}
+                            <li class="list-group-item d-flex justify-content-between"><strong>DOI / URL:</strong> <span><a href="{{ paper.doi_or_url }}" target="_blank">{{ paper.doi_or_url }}</a></span></li>
+                        {% endif %}
+                    </ul>
+                    <a href="{% url 'q20_research_paper:list' %}" class="btn btn-outline-secondary">Back to Repository</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

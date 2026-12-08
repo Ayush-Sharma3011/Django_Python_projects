@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Q12 - Charity Donation Tracker{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-success">Q12</span>
+            <h3 class="fw-bold mb-0">Charity Campaigns & Pledges</h3>
+            <p class="text-muted small mb-0">Browse humanitarian campaigns and make donation pledges.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'q12_charity_tracker:my_pledges' %}" class="btn btn-outline-secondary btn-sm">My Pledges</a>
+            <a href="{% url 'q12_charity_tracker:pledge' %}" class="btn btn-success btn-sm">Pledge Support</a>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for c in campaigns %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <span class="badge bg-success">Ends {{ c.end_date }}</span>
+                    <span class="badge bg-light text-muted border">{{ c.progress_percent }}% Funded</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ c.title }}</h5>
+                    <p class="small text-secondary">{{ c.description|truncatewords:20 }}</p>
+                    <div class="progress mb-2" style="height: 10px;">
+                        <div class="progress-bar bg-success" style="width: {{ c.progress_percent }}%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small text-muted">
+                        <span>Raised: <strong>Rs. {{ c.raised_amount }}</strong></span>
+                        <span>Goal: Rs. {{ c.goal_amount }}</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between">
+                    <a href="{% url 'q12_charity_tracker:detail' pk=c.pk %}" class="btn btn-outline-success btn-sm">View Campaign</a>
+                    <a href="{% url 'q12_charity_tracker:pledge_campaign' pk=c.pk %}" class="btn btn-success btn-sm">Pledge</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No campaigns active.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Q25 - My Adoption Enquiries{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">My Adoption Applications</h3>
+        <a href="{% url 'q25_pet_adoption:list' %}" class="btn btn-primary btn-sm">Available Animals</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Animal</th><th>Species</th><th>Applicant</th><th>Phone</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for e in enquiries %}
+                    <tr>
+                        <td class="fw-bold">{{ e.animal.name }}</td>
+                        <td>{{ e.animal.species }}</td>
+                        <td>{{ e.applicant_name }}</td>
+                        <td>{{ e.phone }}</td>
+                        <td><span class="badge bg-secondary">{{ e.status }}</span></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No adoption applications submitted.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

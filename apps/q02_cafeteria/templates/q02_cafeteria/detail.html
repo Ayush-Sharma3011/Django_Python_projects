@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Q2 - {{ item.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0">{{ item.name }}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">{{ item.description }}</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Category:</strong> <span>{{ item.category }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Price:</strong> <span class="fs-5 fw-bold text-success">Rs. {{ item.price }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Status:</strong> 
+                            {% if item.is_available %}<span class="badge bg-success">In Stock</span>{% else %}<span class="badge bg-danger">Unavailable</span>{% endif %}
+                        </li>
+                    </ul>
+                    <a href="{% url 'q02_cafeteria:submit_item_feedback' item_pk=item.pk %}" class="btn btn-primary w-100"><i class="bi bi-pencil"></i> Write a Review</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <h4 class="fw-bold mb-3"><i class="bi bi-chat-left-dots text-primary me-2"></i>Student Reviews ({{ feedbacks.count }})</h4>
+            {% for fb in feedbacks %}
+                <div class="card mb-3 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">{{ fb.user.username }}</span>
+                            <span class="badge bg-warning text-dark">{{ fb.rating }} / 5 Stars</span>
+                        </div>
+                        <p class="card-text text-muted mb-1">{{ fb.comments }}</p>
+                        <small class="text-secondary">{{ fb.created_at|timesince }} ago</small>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="alert alert-light border">No feedback submitted for this item yet. Be the first to review!</div>
+            {% endfor %}
+            <a href="{% url 'q02_cafeteria:list' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Back to Menu</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

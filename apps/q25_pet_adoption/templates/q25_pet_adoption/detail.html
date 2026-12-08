@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Q25 - {{ animal.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3"><h5 class="mb-0">{{ animal.name }} ({{ animal.species }})</h5></div>
+                <div class="card-body p-4">
+                    <p>{{ animal.description }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Breed:</strong> <span>{{ animal.breed }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Age:</strong> <span>{{ animal.age_years }} Years</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Gender:</strong> <span>{{ animal.gender }}</span></li>
+                    </ul>
+                    <a href="{% url 'q25_pet_adoption:adopt_animal' pk=animal.pk %}" class="btn btn-primary w-100">Submit Adoption Application</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

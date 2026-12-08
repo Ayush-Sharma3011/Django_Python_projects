@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Q14 - Farm Produce Marketplace{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-success">Q14</span>
+            <h3 class="fw-bold mb-0">Farm Produce Marketplace</h3>
+            <p class="text-muted small mb-0">Direct from local farmers to consumers (session remembers chosen category).</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'q14_produce_marketplace:my_enquiries' %}" class="btn btn-outline-secondary btn-sm">My Purchases</a>
+            <a href="{% url 'q14_produce_marketplace:enquire' %}" class="btn btn-success btn-sm">Order Produce</a>
+        </div>
+    </div>
+    <!-- Category Tabs -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{% url 'q14_produce_marketplace:list' %}?cat=" class="btn btn-sm {% if not selected_cat %}btn-success{% else %}btn-outline-secondary{% endif %}">All Categories</a>
+        {% for c in categories %}
+            <a href="{% url 'q14_produce_marketplace:list' %}?cat={{ c.id }}" class="btn btn-sm {% if selected_cat == c.id|stringformat:'s' %}btn-success{% else %}btn-outline-secondary{% endif %}">{{ c.name }}</a>
+        {% endfor %}
+    </div>
+    <div class="row g-4">
+        {% for p in items %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <span class="badge bg-secondary-subtle text-secondary">{{ p.category.name }}</span>
+                    <span class="badge bg-success">Rs. {{ p.price_per_unit }}/{{ p.unit }}</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ p.name }}</h5>
+                    <p class="small text-muted mb-1"><i class="bi bi-person"></i> Farmer: {{ p.farmer_name }}</p>
+                    <p class="small text-secondary">Stock: {{ p.stock_quantity }} {{ p.unit }} available</p>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between">
+                    <a href="{% url 'q14_produce_marketplace:detail' pk=p.pk %}" class="btn btn-outline-success btn-sm">Details</a>
+                    <a href="{% url 'q14_produce_marketplace:enquire_item' pk=p.pk %}" class="btn btn-success btn-sm">Enquire/Buy</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No produce listed in this category.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

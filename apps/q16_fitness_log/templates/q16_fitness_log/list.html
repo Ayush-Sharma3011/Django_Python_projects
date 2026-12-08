@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Q16 - Personal Fitness Log{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q16</span>
+            <h3 class="fw-bold mb-0">Personal Fitness & Workout Log</h3>
+            <p class="text-muted small mb-0">Strict ownership check: You only access your personal workout history.</p>
+        </div>
+        <a href="{% url 'q16_fitness_log:new' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus"></i> Log Workout</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Date</th><th>Activity</th><th>Duration</th><th>Calories</th><th>Notes</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                    {% for w in workouts %}
+                    <tr>
+                        <td>{{ w.workout_date }}</td>
+                        <td class="fw-bold">{{ w.activity }}</td>
+                        <td>{{ w.duration_minutes }} mins</td>
+                        <td><span class="badge bg-danger">{{ w.calories_burned }} kcal</span></td>
+                        <td>{{ w.notes|truncatewords:8 }}</td>
+                        <td>
+                            <a href="{% url 'q16_fitness_log:detail' pk=w.pk %}" class="btn btn-outline-primary btn-sm">Details</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="text-center py-4 text-muted">No workout logs recorded yet. Start logging today!</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

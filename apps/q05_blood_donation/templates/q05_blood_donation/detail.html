@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Q5 - {{ drive.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-danger text-white py-3">
+                    <h5 class="mb-0">{{ drive.title }}</h5>
+                </div>
+                <div class="card-body p-4">
+                    <p>{{ drive.description }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Date of Drive:</strong> <span>{{ drive.drive_date }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Camp Venue:</strong> <span>{{ drive.location }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Blood Groups:</strong> <span>{{ drive.blood_group_needed }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Coordinator Contact:</strong> <span>{{ drive.contact_phone }}</span></li>
+                    </ul>
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'q05_blood_donation:list' %}" class="btn btn-outline-secondary">Back</a>
+                        <a href="{% url 'q05_blood_donation:register_drive' pk=drive.pk %}" class="btn btn-danger">Register for this Drive</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

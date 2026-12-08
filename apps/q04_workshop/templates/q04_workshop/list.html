@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Q4 - Workshops{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q4</span>
+            <h3 class="fw-bold mb-0">Workshop Registration Portal</h3>
+            <p class="text-muted small mb-0">Upcoming technical workshops, seminars and hands-on bootcamps.</p>
+        </div>
+        <a href="{% url 'q04_workshop:my_history' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-ticket-perforated"></i> My Registrations</a>
+    </div>
+
+    <div class="row g-4">
+        {% for w in workshops %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <span class="badge bg-primary">{{ w.date }}</span>
+                    <span class="badge {% if w.seats_left > 0 %}bg-success{% else %}bg-danger{% endif %}">{{ w.seats_left }} Seats Left</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ w.title }}</h5>
+                    <p class="card-subtitle text-muted small mb-2"><i class="bi bi-person-fill"></i> Speaker: {{ w.speaker }}</p>
+                    <p class="text-secondary small">{{ w.description|truncatewords:15 }}</p>
+                    <div class="small text-muted"><i class="bi bi-geo-alt"></i> {{ w.venue }}</div>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between">
+                    <a href="{% url 'q04_workshop:detail' pk=w.pk %}" class="btn btn-outline-primary btn-sm">Details</a>
+                    <a href="{% url 'q04_workshop:register' pk=w.pk %}" class="btn btn-primary btn-sm">Register</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No workshops currently scheduled.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

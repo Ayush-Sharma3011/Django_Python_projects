@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Q17 - {{ artwork.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white py-3"><h5 class="mb-0">{{ artwork.title }}</h5></div>
+                <div class="card-body p-4">
+                    <p>{{ artwork.description }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Artist:</strong> <span>{{ artwork.artist.name }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Medium:</strong> <span>{{ artwork.medium }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Year:</strong> <span>{{ artwork.year }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Price:</strong> <span class="fw-bold text-success">Rs. {{ artwork.price }}</span></li>
+                    </ul>
+                    <a href="{% url 'q17_art_gallery:list' %}" class="btn btn-outline-secondary">Back to Gallery</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Practical 3 - Academic Departments{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold"><i class="bi bi-buildings text-primary me-2"></i>Academic Departments</h3>
+        <a href="{% url 'p03_student_management:list' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Back to Students</a>
+    </div>
+    <div class="row g-4">
+        {% for d in departments %}
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <span class="badge bg-primary fs-6">{{ d.code }}</span>
+                    <span class="badge bg-secondary-subtle text-secondary">{{ d.students.count }} Students</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ d.name }}</h5>
+                    <p class="text-muted small mb-3"><strong>Head of Department:</strong> {{ d.hod_name }}</p>
+                    <a href="{% url 'p03_student_management:list' %}?dept={{ d.id }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-people"></i> View Enrolled Students</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No departments found.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

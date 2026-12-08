@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Q21 - {{ room.room_number }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3"><h5 class="mb-0">Classroom {{ room.room_number }}</h5></div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Building:</strong> <span>{{ room.building }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Seating:</strong> <span>{{ room.seating_capacity }} Seats</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Projector:</strong> <span>{% if room.has_projector %}Yes{% else %}No{% endif %}</span></li>
+                    </ul>
+                    <a href="{% url 'q21_classroom_booking:book_room' pk=room.pk %}" class="btn btn-primary w-100">Request This Room</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

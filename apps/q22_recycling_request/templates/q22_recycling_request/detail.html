@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Q22 - {{ schedule.area_name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-success text-white py-3"><h5 class="mb-0">{{ schedule.area_name }}</h5></div>
+                <div class="card-body p-4">
+                    <p>{{ schedule.instructions }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Collection Day:</strong> <span>{{ schedule.collection_day }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Waste Category:</strong> <span>{{ schedule.waste_type }}</span></li>
+                    </ul>
+                    <a href="{% url 'q22_recycling_request:request_schedule' pk=schedule.pk %}" class="btn btn-success w-100">Schedule Special Pickup</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

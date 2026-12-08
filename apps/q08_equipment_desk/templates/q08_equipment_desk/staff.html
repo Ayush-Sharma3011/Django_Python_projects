@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Q8 - Lab Staff Desk{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0"><i class="bi bi-shield-check text-warning me-2"></i>Lab Staff Approval Desk</h3>
+        <a href="{% url 'q08_equipment_desk:list' %}" class="btn btn-outline-secondary btn-sm">Public List</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>User</th><th>Item</th><th>Borrow Window</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for r in requests %}
+                    <tr>
+                        <td class="fw-bold">{{ r.user.username }}</td>
+                        <td>{{ r.equipment.name }}</td>
+                        <td>{{ r.borrow_date }} to {{ r.return_date }}</td>
+                        <td><span class="badge bg-secondary">{{ r.status }}</span></td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'q08_equipment_desk:update_status' pk=r.pk status='Approved' %}" class="btn btn-outline-success">Approve</a>
+                                <a href="{% url 'q08_equipment_desk:update_status' pk=r.pk status='Returned' %}" class="btn btn-outline-info">Mark Returned</a>
+                                <a href="{% url 'q08_equipment_desk:update_status' pk=r.pk status='Rejected' %}" class="btn btn-outline-danger">Reject</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No borrow requests logged.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

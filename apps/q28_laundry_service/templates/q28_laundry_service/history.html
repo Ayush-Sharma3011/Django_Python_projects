@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Q28 - My Laundry Orders{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">My Laundry Orders</h3>
+        <a href="{% url 'q28_laundry_service:list' %}" class="btn btn-primary btn-sm">Services</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Order #</th><th>Service</th><th>Weight</th><th>Cost</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for o in orders %}
+                    <tr>
+                        <td>#{{ o.id }}</td>
+                        <td class="fw-bold">{{ o.service.service_name }}</td>
+                        <td>{{ o.weight_kg }} kg</td>
+                        <td class="text-success fw-bold">Rs. {{ o.total_cost }}</td>
+                        <td><span class="badge bg-secondary">{{ o.status }}</span></td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No laundry orders placed.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

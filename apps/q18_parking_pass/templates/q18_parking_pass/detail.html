@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Q18 - {{ zone.zone_code }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3"><h5 class="mb-0">{{ zone.zone_code }} - {{ zone.location_name }}</h5></div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Available Capacity:</strong> <span>{{ zone.available_slots }} / {{ zone.total_slots }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Pass Fee:</strong> <span class="fw-bold text-success">Rs. {{ zone.fee_per_month }} / month</span></li>
+                    </ul>
+                    <a href="{% url 'q18_parking_pass:request_zone_pass' pk=zone.pk %}" class="btn btn-primary w-100">Request Pass for this Zone</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

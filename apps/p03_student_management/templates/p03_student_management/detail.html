@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Practical 3 - Student Profile{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i>{{ student.full_name }}</h5>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Roll Number:</strong> <span class="font-monospace">{{ student.roll_number }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Department:</strong> <span>{{ student.department.name }} ({{ student.department.code }})</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Head of Dept:</strong> <span>{{ student.department.hod_name }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Email:</strong> <span>{{ student.email }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Phone:</strong> <span>{{ student.phone }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Admission Year:</strong> <span>{{ student.admission_year }}</span></li>
+                    </ul>
+                    <a href="{% url 'p03_student_management:list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Student List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

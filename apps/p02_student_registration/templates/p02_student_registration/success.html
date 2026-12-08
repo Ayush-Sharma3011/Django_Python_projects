@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Practical 2 - Registration Successful{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm text-center p-4">
+                <div class="display-3 text-success mb-3"><i class="bi bi-check-circle-fill"></i></div>
+                <h3 class="fw-bold mb-2">Registration Submitted Successfully!</h3>
+                <p class="text-muted mb-4">POST-Redirect-GET pattern successfully demonstrated. The details are safely persisted in SQLite.</p>
+                <div class="card bg-light border text-start p-3 mb-4">
+                    <ul class="list-unstyled mb-0">
+                        <li><strong>Student Name:</strong> {{ reg.name }}</li>
+                        <li><strong>Email Address:</strong> {{ reg.email }}</li>
+                        <li><strong>Age:</strong> {{ reg.age }} years</li>
+                        <li><strong>Course Selected:</strong> {{ reg.course }}</li>
+                        <li><strong>Timestamp:</strong> {{ reg.submitted_at }}</li>
+                    </ul>
+                </div>
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="{% url 'p02_student_registration:register' %}" class="btn btn-outline-success"><i class="bi bi-plus-circle"></i> Register Another</a>
+                    <a href="{% url 'p02_student_registration:list' %}" class="btn btn-primary"><i class="bi bi-list-check"></i> View All Registrations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

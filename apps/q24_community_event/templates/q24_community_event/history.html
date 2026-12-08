@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Q24 - My Event Signups{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">My Volunteer Commitments</h3>
+        <a href="{% url 'q24_community_event:list' %}" class="btn btn-primary btn-sm">Community Events</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Event</th><th>Date</th><th>Location</th><th>Preferred Task</th></tr>
+                </thead>
+                <tbody>
+                    {% for s in signups %}
+                    <tr>
+                        <td class="fw-bold">{{ s.event.title }}</td>
+                        <td>{{ s.event.event_date }}</td>
+                        <td>{{ s.event.location }}</td>
+                        <td>{{ s.preferred_task }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center py-4 text-muted">No volunteer signups found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

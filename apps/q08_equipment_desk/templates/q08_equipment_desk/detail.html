@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Q8 - {{ item.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white py-3"><h5 class="mb-0">{{ item.name }}</h5></div>
+                <div class="card-body p-4">
+                    <p>{{ item.description }}</p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Serial Number:</strong> <code>{{ item.serial_number }}</code></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Category:</strong> <span>{{ item.category }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Status:</strong> 
+                            {% if item.is_available %}<span class="badge bg-success">Available</span>{% else %}<span class="badge bg-danger">Borrowed</span>{% endif %}
+                        </li>
+                    </ul>
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'q08_equipment_desk:list' %}" class="btn btn-outline-secondary">Back</a>
+                        <a href="{% url 'q08_equipment_desk:borrow_item' pk=item.pk %}" class="btn btn-primary">Request to Borrow</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

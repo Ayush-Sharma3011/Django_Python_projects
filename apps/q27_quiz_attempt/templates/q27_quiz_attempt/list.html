@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Q27 - Online Quizzes{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q27</span>
+            <h3 class="fw-bold mb-0">Online Quiz Assessment Register</h3>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'q27_quiz_attempt:instructor' %}" class="btn btn-warning btn-sm">Instructor Review</a>
+            <a href="{% url 'q27_quiz_attempt:my_attempts' %}" class="btn btn-outline-secondary btn-sm">My Attempts</a>
+            <a href="{% url 'q27_quiz_attempt:take' %}" class="btn btn-primary btn-sm">Take Quiz</a>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for q in quizzes %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <span class="badge bg-secondary">{{ q.subject }}</span>
+                    <span class="badge bg-light text-muted border">{{ q.total_questions }} Questions</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ q.title }}</h5>
+                    <p class="small text-muted mb-2">Passing Threshold: {{ q.passing_score }} correct</p>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between">
+                    <a href="{% url 'q27_quiz_attempt:detail' pk=q.pk %}" class="btn btn-outline-primary btn-sm">Details</a>
+                    <a href="{% url 'q27_quiz_attempt:take_quiz' pk=q.pk %}" class="btn btn-primary btn-sm">Attempt Quiz</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No quizzes available.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

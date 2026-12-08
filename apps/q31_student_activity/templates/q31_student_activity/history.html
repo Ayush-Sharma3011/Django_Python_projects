@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Q31 - My Registrations{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">My Club Activity Registrations</h3>
+        <a href="{% url 'q31_student_activity:list' %}" class="btn btn-primary btn-sm">Activities</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Activity</th><th>Club</th><th>Status</th><th>Registered At</th></tr>
+                </thead>
+                <tbody>
+                    {% for r in registrations %}
+                    <tr>
+                        <td class="fw-bold">{{ r.activity.title }}</td>
+                        <td>{{ r.activity.club.name }}</td>
+                        <td><span class="badge bg-success">{{ r.status }}</span></td>
+                        <td>{{ r.registered_at|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center py-4 text-muted">No activity registrations logged.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

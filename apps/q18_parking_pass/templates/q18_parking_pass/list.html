@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Q18 - Parking Zones{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="badge bg-primary">Q18</span>
+            <h3 class="fw-bold mb-0">Office Vehicle Parking Passes</h3>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'q18_parking_pass:security' %}" class="btn btn-warning btn-sm">Security Desk</a>
+            <a href="{% url 'q18_parking_pass:my_passes' %}" class="btn btn-outline-secondary btn-sm">My Passes</a>
+            <a href="{% url 'q18_parking_pass:request_pass' %}" class="btn btn-primary btn-sm">Request Pass</a>
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for z in zones %}
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between">
+                    <span class="badge bg-primary">{{ z.zone_code }}</span>
+                    <span class="badge bg-success">{{ z.available_slots }} Slots Free</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ z.location_name }}</h5>
+                    <p class="small text-muted mb-2">Total Capacity: {{ z.total_slots }} vehicles</p>
+                    <div class="fw-bold text-success">Rs. {{ z.fee_per_month }} / month</div>
+                </div>
+                <div class="card-footer bg-light border-0 d-flex justify-content-between">
+                    <a href="{% url 'q18_parking_pass:detail' pk=z.pk %}" class="btn btn-outline-primary btn-sm">Details</a>
+                    <a href="{% url 'q18_parking_pass:request_zone_pass' pk=z.pk %}" class="btn btn-primary btn-sm">Request Slot</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">No parking zones configured.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

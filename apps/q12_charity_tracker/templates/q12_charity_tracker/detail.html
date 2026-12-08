@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Q12 - {{ campaign.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-success text-white py-3"><h5 class="mb-0">{{ campaign.title }}</h5></div>
+                <div class="card-body">
+                    <p>{{ campaign.description }}</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item d-flex justify-content-between"><strong>Fundraising Target:</strong> <span>Rs. {{ campaign.goal_amount }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Total Raised:</strong> <span class="fw-bold text-success">Rs. {{ campaign.raised_amount }}</span></li>
+                        <li class="list-group-item d-flex justify-content-between"><strong>Campaign Deadline:</strong> <span>{{ campaign.end_date }}</span></li>
+                    </ul>
+                    <a href="{% url 'q12_charity_tracker:pledge_campaign' pk=campaign.pk %}" class="btn btn-success w-100">Make a Donation Pledge</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h4 class="fw-bold mb-3">Recent Pledges</h4>
+            {% for p in pledges %}
+            <div class="card mb-2 border-0 shadow-sm">
+                <div class="card-body py-2">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ p.user.username }}</strong>
+                        <span class="badge bg-success">Rs. {{ p.amount }}</span>
+                    </div>
+                    {% if p.message %}<p class="small text-muted mb-0">"{{ p.message }}"</p>{% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="alert alert-light border">No pledges yet for this campaign.</div>
+            {% endfor %}
+            <a href="{% url 'q12_charity_tracker:list' %}" class="btn btn-outline-secondary btn-sm mt-3">Back to Campaigns</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

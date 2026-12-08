@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Practical 3 - Student Management System{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="fw-bold mb-0"><i class="bi bi-person-gear text-primary me-2"></i>Student Management System</h3>
+            <p class="text-muted small mb-0">Practical 3: Models, ForeignKeys, ORM, Admin & Permissions</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'p03_student_management:departments' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-buildings"></i> Departments</a>
+            <a href="{% url 'p03_student_management:create' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle"></i> Add Student</a>
+        </div>
+    </div>
+
+    <!-- Filter by Department -->
+    <div class="card p-3 border-0 shadow-sm mb-4">
+        <form method="get" class="d-flex align-items-center gap-2">
+            <span class="small fw-semibold text-muted">Filter by Department:</span>
+            <select name="dept" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                <option value="">-- All Departments --</option>
+                {% for d in departments %}
+                    <option value="{{ d.id }}" {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }}</option>
+                {% endfor %}
+            </select>
+            {% if selected_dept %}
+                <a href="{% url 'p03_student_management:list' %}" class="btn btn-outline-secondary btn-sm">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Year</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td class="font-monospace fw-bold">{{ s.roll_number }}</td>
+                        <td>{{ s.full_name }}</td>
+                        <td><span class="badge bg-primary-subtle text-primary border">{{ s.department.code }}</span></td>
+                        <td>{{ s.email }}</td>
+                        <td>{{ s.phone }}</td>
+                        <td>{{ s.admission_year }}</td>
+                        <td>
+                            <a href="{% url 'p03_student_management:detail' pk=s.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> View</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="text-center py-4 text-muted">No student records found in this department.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
